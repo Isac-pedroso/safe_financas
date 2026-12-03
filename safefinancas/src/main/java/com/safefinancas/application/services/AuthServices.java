@@ -12,6 +12,7 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import com.safefinancas.application.dtos.UsuarioRequestCadastroDTO;
 import com.safefinancas.application.dtos.UsuarioRequestLoginDTO;
 import com.safefinancas.application.dtos.UsuarioResponseDTO;
 import com.safefinancas.domain.entities.UsuarioEntity;
@@ -37,7 +38,7 @@ public class AuthServices {
 
         String cpfLimpo = limparCampoLogin(request.login());
 
-        if (cpfLimpo == null || cpfLimpo.isBlank() || cpfLimpo.length() != 14) {
+        if (cpfLimpo == null || cpfLimpo.isBlank()) {
             throw new RuntimeException("CPF ou senha inválidos.");
         }
 
@@ -55,7 +56,8 @@ public class AuthServices {
         boolean senhaValida = passwordEncoder.matches(
                 request.senha(),
                 usuarioEntity.getSenha());
-
+            System.out.println(request.senha());
+            System.out.println(usuarioEntity.getSenha());
         if (!senhaValida) {
             throw new RuntimeException("CPF ou senha inválidos.");
         }
@@ -78,6 +80,21 @@ public class AuthServices {
         return new UsuarioResponseDTO(usuarioEntity);
     }
 
+
+    public UsuarioResponseDTO userCadastro(UsuarioRequestCadastroDTO request){
+
+        UsuarioEntity usuario = new UsuarioEntity();
+
+        usuario.setCpf(limparCampoLogin(request.cpf()));
+        usuario.setNome(request.nome());
+        usuario.setEmail(request.email());
+        usuario.setDataNascimento(request.dataNascimento().atStartOfDay());
+        usuario.setSenha(passwordEncoder.encode(request.senha()));
+
+        usuarioRepository.save(usuario);
+
+        return new UsuarioResponseDTO(usuario);
+    }
 
     public void deslogar(HttpServletResponse response) {
         SecurityContextHolder.clearContext();

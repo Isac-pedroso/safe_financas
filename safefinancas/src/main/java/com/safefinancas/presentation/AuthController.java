@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.safefinancas.application.dtos.UsuarioRequestCadastroDTO;
 import com.safefinancas.application.dtos.UsuarioRequestLoginDTO;
 import com.safefinancas.application.dtos.UsuarioResponseDTO;
 import com.safefinancas.application.services.AuthServices;
@@ -44,6 +45,21 @@ public class AuthController {
     public ResponseEntity<?> loginUser(@RequestBody UsuarioRequestLoginDTO request, HttpServletResponse responseServlet) {
         try {
             UsuarioResponseDTO response = authServices.userLogin(request, responseServlet);
+            return ResponseEntity.status(200).body(response);
+        } catch (ArgumentoInvalidoException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(e.getMessage());
+        }
+    }
+
+
+    @PostMapping("/cadastro")
+    public ResponseEntity<?> cadastroUser(@RequestBody UsuarioRequestCadastroDTO request) {
+        try {
+            UsuarioResponseDTO response = authServices.userCadastro(request);
             return ResponseEntity.status(200).body(response);
         } catch (ArgumentoInvalidoException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

@@ -39,8 +39,8 @@ public class SecurityConfig {
                         // Autorizações das rotas de autenticacao
                         .requestMatchers(HttpMethod.GET, "/auth/confirm-email").permitAll()
                         .requestMatchers(HttpMethod.GET, "/auth/deslogar-system").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/auth/login-estabelecimento").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/auth/login-administracao").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/cadastro").permitAll()
                         .requestMatchers(HttpMethod.POST, "/autenticacao/esqueci-senha").permitAll()
                         .requestMatchers(HttpMethod.POST, "/autenticacao/recuperar-senha").permitAll()
                         .requestMatchers(HttpMethod.PUT, "/autenticacao/trocar-senha").authenticated()
